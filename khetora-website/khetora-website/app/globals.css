@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Khetora design tokens - v2
+   One flat background color throughout (sampled from the farmer/bull
+   illustration's own blob backdrop) instead of alternating section
+   colors. Organic blob shapes instead of rectangular cards. A rounded,
+   characterful display face (Baloo 2 / Baloo Paaji 2) paired with the
+   highly-legible Mukta / Mukta Mahee for body text.
+   ------------------------------------------------------------------- */
+@theme {
+  --color-bg: #DFF3E0;          /* the ONE page background color, site-wide */
+  --color-surface: #FFFFFF;     /* card/panel fill on top of --color-bg */
+  --color-ink: #1B2A20;         /* body text - deep soil ink */
+  --color-ink-soft: #4B5A4E;    /* secondary text */
+
+  --color-paddy: #1F4D36;       /* primary - deep paddy green */
+  --color-paddy-dark: #123023;
+  --color-sprout: #6FA85C;      /* secondary green - matches illustration grass */
+  --color-sprout-light: #C9E8C2;
+
+  --color-gold: #D9A62E;        /* accent - harvest gold */
+  --color-gold-light: #F1D488;
+  --color-gold-dark: #A67A1B;
+
+  --color-canal: #2E6E8E;       /* canal blue - links, water motif */
+  --color-canal-light: #DCEAF0;
+
+  --color-white: #FFFFFF;
+
+  --font-mukta: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-mukta-mahee: var(--font-mukta-mahee), ui-sans-serif, system-ui, sans-serif;
+  --font-baloo2: var(--font-baloo2), ui-rounded, system-ui, sans-serif;
+  --font-baloo-paaji2: var(--font-baloo-paaji2), ui-rounded, system-ui, sans-serif;
+
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  font-family: var(--font-body, var(--font-mukta));
+}
+
+/* Language wrapper classes: swap which loaded font family --font-display /
+   --font-body point at, based on the active language's script. */
+.lang-deva {
+  --font-display: var(--font-baloo2);
+  --font-body: var(--font-mukta);
+}
+.lang-guru {
+  --font-display: var(--font-baloo-paaji2);
+  --font-body: var(--font-mukta-mahee);
+}
+
+.font-display {
+  font-family: var(--font-display, var(--font-baloo2));
+}
+
+/* Visible keyboard focus ring everywhere - accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Dashed trail-map stroke used by the TrailMap signature component */
+.trail-dash {
+  stroke-dasharray: 7 9;
+}
+
+/* ---------------------------------------------------------------------
+   Organic "blob" shapes - used instead of rectangular cards throughout.
+   Several variants so adjacent cards don't all read as the same stamp.
+   ------------------------------------------------------------------- */
+.blob-1 { border-radius: 63% 37% 54% 46% / 43% 51% 49% 57%; }
+.blob-2 { border-radius: 41% 59% 66% 34% / 47% 41% 59% 53%; }
+.blob-3 { border-radius: 55% 45% 42% 58% / 55% 40% 60% 45%; }
+.blob-4 { border-radius: 48% 52% 61% 39% / 60% 45% 55% 40%; }
+.blob-5 { border-radius: 67% 33% 45% 55% / 38% 55% 45% 62%; }
+.blob-6 { border-radius: 36% 64% 55% 45% / 52% 38% 62% 48%; }
+
+@media (max-width: 640px) {
+  /* Softer, less extreme blobbing on small phones so text blocks stay easy to scan */
+  .blob-1, .blob-2, .blob-3, .blob-4, .blob-5, .blob-6 {
+    border-radius: 2rem;
+  }
+}
+
+.blob-icon {
+  border-radius: 63% 37% 54% 46% / 53% 41% 59% 47%;
+}
+
+@keyframes splash-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
