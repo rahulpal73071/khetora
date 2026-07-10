@@ -33,7 +33,7 @@ export default function Home() {
         <Phase2Section />
         <Phase3Section />
         <HowItWorks />
-        <VillagesSection />
+        {/* <VillagesSection /> */}
         <TrustSection />
         <SourcesSection />
         <ContactSection />
