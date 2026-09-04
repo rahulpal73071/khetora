@@ -8,22 +8,19 @@ type TrailMapProps = {
 
 /**
  * The site's signature visual element: a hand-drawn dashed trail connecting
- * pins for the six real Phase 1 villages, in roughly the order a field
- * partner would actually travel them (Karnal anchor, then the surrounding
- * villages, ending at Panipat). Encodes real geography rather than decorating
- * with an abstract pattern - reused small in the Hero and full-size in the
- * Villages section.
+ * pins for the four real survey districts, in roughly the order the survey
+ * moved through them (Hisar anchor, then the surrounding districts).
+ * Encodes real geography rather than decorating with an abstract pattern -
+ * reused small in the Hero and full-size in the Villages/Districts section.
  */
 export function TrailMap({ villageNames, variant = 'full', className = '' }: TrailMapProps) {
   // Hand-placed coordinates on a 0-100 grid, arranged like a walking route
   // rather than a literal map projection - order matches villageNames.
   const points = [
-    { x: 14, y: 62 },
-    { x: 28, y: 30 },
-    { x: 46, y: 55 },
-    { x: 62, y: 22 },
-    { x: 78, y: 48 },
-    { x: 90, y: 20 },
+    { x: 20, y: 45 },
+    { x: 42, y: 20 },
+    { x: 62, y: 52 },
+    { x: 84, y: 30 },
   ];
 
   const pathD = points

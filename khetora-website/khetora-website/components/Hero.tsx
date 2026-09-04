@@ -8,8 +8,8 @@ export function Hero() {
   return (
     <section id="top" className="px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-5xl">
-        {/* Hero Image Card */}
-        <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-2xl">
+        {/* Hero Image Card - whole image always shown, never cropped */}
+        <div className="blob-3 overflow-hidden border border-gray-200 bg-white shadow-2xl">
           <img
             src="/images/hero/hero-vision.png"
             alt={t.hero.moto}

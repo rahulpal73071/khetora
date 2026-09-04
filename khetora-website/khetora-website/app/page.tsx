@@ -5,6 +5,8 @@ import { LoadingSplash } from '@/components/LoadingSplash';
 import { LanguageModal } from '@/components/LanguageModal';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
+import { AppDemoSection } from '@/components/AppDemoSection';
+import { StatsBar } from '@/components/StatsBar';
 import { AboutSection } from '@/components/AboutSection';
 import { AppFeaturesSection } from '@/components/AppFeaturesSection';
 import { Phase1Section } from '@/components/Phase1Section';
@@ -27,13 +29,15 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <AppDemoSection />
+        <StatsBar />
         <AppFeaturesSection />
         <AboutSection />
         <Phase1Section />
         <Phase2Section />
         <Phase3Section />
         <HowItWorks />
-        {/* <VillagesSection /> */}
+        <VillagesSection />
         <TrustSection />
         <SourcesSection />
         <ContactSection />

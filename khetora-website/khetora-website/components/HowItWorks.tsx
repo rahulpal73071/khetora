@@ -23,11 +23,10 @@ export function HowItWorks() {
           IMAGE: how-it-works-field-visit.png — see IMAGE_PROMPTS.md, section "How It Works"
           Drop generated file at: public/images/how-it-works/how-it-works-field-visit.png
         */}
-        <div className="blob-2 mt-10 aspect-[21/9] w-full overflow-hidden bg-white/60">
+        <div className="blob-2 media-frame mt-10 aspect-[21/9] w-full overflow-hidden">
           <img
             src="/images/how-it-works/how-it-works-field-visit.png"
             alt="A Khetora field partner sitting with a farming family in Haryana, explaining the platform in person"
-            className="h-full w-full object-cover"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}

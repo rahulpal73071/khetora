@@ -4,15 +4,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { TrailMap } from './TrailMap';
 
 const imageSlugs = [
-  'karnal-basmati-fields',
-  'panipat-wheat-canal',
-  'sundrah-paddy-fields',
-  'lohare-family-farm',
-  'ateli-dairy-buffalo',
-  'bhadaf-field-partner-visit',
+  'hisar-survey-visit',
+  'bhiwani-mixed-crops',
+  'rohtak-wheat-fields',
+  'charkhi-dadri-small-holdings',
 ];
 
-const blobClasses = ['blob-1', 'blob-2', 'blob-3', 'blob-4', 'blob-5', 'blob-6'];
+const blobClasses = ['blob-1', 'blob-2', 'blob-3', 'blob-4'];
 
 export function VillagesSection() {
   const { t } = useLanguage();
@@ -33,19 +31,17 @@ export function VillagesSection() {
           <TrailMap villageNames={villageNames} variant="full" className="mx-auto h-auto w-full max-w-3xl" />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {t.villages.list.map((village, i) => (
             <div key={i} className={`${blobClasses[i % blobClasses.length]} overflow-hidden bg-white`}>
               {/*
-                IMAGE: villages/{slug}.png — see IMAGE_PROMPTS.md, section "Villages"
-                for the per-village prompt. Drop each generated file at:
-                public/images/villages/{slug}.png
+                IMAGE: villages/{slug}.png — one photo per survey district.
+                Drop each generated file at: public/images/villages/{slug}.png
               */}
-              <div className="aspect-[16/10] w-full bg-white/60">
+              <div className="media-frame aspect-[16/10] w-full">
                 <img
                   src={`/images/villages/${imageSlugs[i]}.png`}
                   alt={`${village.name} village, Haryana`}
-                  className="h-full w-full object-cover"
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = 'none';
                   }}

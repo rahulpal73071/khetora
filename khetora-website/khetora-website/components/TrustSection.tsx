@@ -28,15 +28,27 @@ export function TrustSection() {
               IMAGE: trust-team-in-field.png — see IMAGE_PROMPTS.md, section "Trust"
               Drop generated file at: public/images/trust/trust-team-in-field.png
             */}
-            <div className="blob-6 mt-6 aspect-[16/10] w-full overflow-hidden bg-white/60">
+            <div className="blob-6 media-frame mt-6 aspect-[16/10] w-full overflow-hidden">
               <img
                 src="/images/trust/trust-team-in-field.png"
                 alt="The small Khetora field team walking through a wheat field in Haryana"
-                className="h-full w-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';
                 }}
               />
+            </div>
+
+            <div className="mt-8">
+              <p className="text-sm font-bold uppercase tracking-wide text-gold-dark">{t.trust.foundersIntro}</p>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {t.trust.founders.map((founder, i) => (
+                  <div key={i} className="blob-2 bg-white p-5">
+                    <h4 className="font-display text-lg font-bold text-ink">{founder.name}</h4>
+                    <p className="text-xs font-bold uppercase tracking-wide text-gold-dark">{founder.role}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{founder.credential}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

@@ -19,12 +19,20 @@ export type SourceItem = {
   source: string;
 };
 
+export type FounderItem = {
+  name: string;
+  role: string;
+  credential: string;
+};
+
 export type Translation = {
   meta: {
     title: string;
     description: string;
   };
   nav: {
+    appDemo: string;
+    features: string;
     about: string;
     villages: string;
     phases: string;
@@ -50,6 +58,13 @@ export type Translation = {
     trustLine: string;
   };
   stats: StatItem[];
+  appDemo: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    note: string;
+    iframeTitle: string;
+  };
   appFeatures: {
     eyebrow: string;
     title: string;
@@ -101,6 +116,8 @@ export type Translation = {
     title: string;
     paragraphs: string[];
     points: FeatureItem[];
+    foundersIntro: string;
+    founders: FounderItem[];
   };
   sources: {
     title: string;

@@ -30,11 +30,10 @@ export function AboutSection() {
             See IMAGE_PROMPTS.md, section "About". Drop generated file at:
             public/images/about/about-village-elder-phone.png
           */}
-          <div className="blob-2 aspect-[4/3] w-full overflow-hidden bg-white/60">
+          <div className="blob-2 media-frame aspect-[4/3] w-full overflow-hidden">
             <img
               src="/images/about/about-village-elder-phone.png"
               alt="An elder farmer in Haryana looking at mandi prices with a Khetora field partner"
-              className="h-full w-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
               }}

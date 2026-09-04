@@ -5,28 +5,15 @@ import { useLanguage } from '@/context/LanguageContext';
 import {
   MapPinIcon,
   TractorIcon,
-  RupeeIcon,
   CloudSunIcon,
-  WheatIcon,
+  RupeeIcon,
   ChatIcon,
-  PhoneIcon,
-  HandshakeIcon,
-  UsersIcon,
-  RoutePathIcon,
+  SchemeIcon,
 } from './icons';
 
-const icons = [
-  MapPinIcon,
-  TractorIcon,
-  RupeeIcon,
-  CloudSunIcon,
-  WheatIcon,
-  ChatIcon,
-  PhoneIcon,
-  HandshakeIcon,
-  UsersIcon,
-  RoutePathIcon,
-];
+// One icon per pillar, in the same order as appFeatures.items in the
+// translation files: land, equipment, weather, mandi, Saathi, schemes.
+const icons = [MapPinIcon, TractorIcon, CloudSunIcon, RupeeIcon, ChatIcon, SchemeIcon];
 
 const blobClasses = ['blob-1', 'blob-2', 'blob-3', 'blob-4', 'blob-5', 'blob-6'];
 
@@ -34,7 +21,7 @@ export function AppFeaturesSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-24">
+    <section id="features" className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-pill bg-white px-4 py-1.5 text-sm font-bold text-paddy shadow-sm">
@@ -49,13 +36,13 @@ export function AppFeaturesSection() {
         <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           {/* Real screenshots from the Khetora app */}
           <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-            <div className="blob-1 overflow-hidden border-4 border-white shadow-xl">
+            <div className="blob-1 media-frame aspect-[2/3] overflow-hidden border-4 border-white shadow-xl">
               <Image
                 src="/images/app-showcase/features-showcase.png"
                 alt={t.appFeatures.showcaseAlt}
                 width={1024}
                 height={1536}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
           </div>

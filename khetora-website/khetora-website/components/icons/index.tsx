@@ -171,6 +171,17 @@ export function CoinsStackIcon(props: IconProps) {
   );
 }
 
+export function SchemeIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="8" y="4" width="24" height="32" rx="3" />
+      <path d="M14 13h12M14 19h12M14 25h7" />
+      <circle cx="27" cy="27" r="6" />
+      <path d="M24.5 27l1.8 1.8L29.5 25" />
+    </svg>
+  );
+}
+
 export function RoutePathIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>

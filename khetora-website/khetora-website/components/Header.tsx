@@ -14,10 +14,12 @@ export function Header() {
   const [logoError, setLogoError] = useState(false);
 
   const navItems = [
+    { href: '#app-demo', label: t.nav.appDemo },
+    { href: '#features', label: t.nav.features },
     { href: '#about', label: t.nav.about },
-    { href: '#villages', label: t.nav.villages },
     { href: '#roadmap', label: t.nav.phases },
     { href: '#how-it-works', label: t.nav.howItWorks },
+    { href: '#villages', label: t.nav.villages },
     { href: '#contact', label: t.nav.contact },
   ];
 
@@ -39,7 +41,7 @@ export function Header() {
       <img
         src="/images/logo/khetora_logo.png"
         alt="Khetora"
-        className="h-18 w-auto sm:h-20"
+        className="h-12 w-auto sm:h-16 lg:h-20"
         onError={() => setLogoError(true)}
       />
       <span className="font-display text-3xl font-extrabold text-paddy sm:text-4xl">
@@ -50,12 +52,12 @@ export function Header() {
 </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-4 xl:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-ink-soft transition hover:text-paddy"
+              className="whitespace-nowrap text-sm font-semibold text-ink-soft transition hover:text-paddy"
             >
               {item.label}
             </a>
@@ -105,7 +107,7 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="rounded-lg bg-white p-2 shadow-sm lg:hidden"
+            className="rounded-lg bg-white p-2 shadow-sm xl:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={menuOpen}
@@ -127,7 +129,7 @@ export function Header() {
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <nav className="bg-bg px-4 py-3 lg:hidden">
+        <nav className="bg-bg px-4 py-3 xl:hidden">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a

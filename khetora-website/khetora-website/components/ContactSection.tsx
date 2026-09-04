@@ -3,10 +3,10 @@
 import { useLanguage } from '@/context/LanguageContext';
 import { MailIcon, PhoneIcon, WhatsAppIcon } from './icons';
 
-// TODO: replace with Khetora's real contact details before launch.
+// TODO: replace WhatsApp/phone with Khetora's real contact details before launch.
 const WHATSAPP_NUMBER = '917307185487';
 const PHONE_NUMBER = '+91 7307185487';
-const EMAIL = 'palr92933@gmail.com';
+const EMAIL = 'Admin@khetora.com';
 
 export function ContactSection() {
   const { t } = useLanguage();

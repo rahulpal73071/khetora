@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------
-   Khetora design tokens - v2
+   Khetora design tokens - v3
    One flat background color throughout (sampled from the farmer/bull
-   illustration's own blob backdrop) instead of alternating section
-   colors. Organic blob shapes instead of rectangular cards. A rounded,
-   characterful display face (Baloo 2 / Baloo Paaji 2) paired with the
-   highly-legible Mukta / Mukta Mahee for body text.
+   illustration's own backdrop) instead of alternating section colors.
+   Clean rectangular cards (rounded corners, no organic blobbing) so
+   the whole surface family reads consistently, including the embedded
+   app demo. A rounded, characterful display face (Baloo 2 / Baloo
+   Paaji 2) paired with the highly-legible Mukta / Mukta Mahee for body
+   text.
    ------------------------------------------------------------------- */
 @theme {
   --color-bg: #DFF3E0;          /* the ONE page background color, site-wide */
@@ -90,25 +92,44 @@ textarea:focus-visible,
 }
 
 /* ---------------------------------------------------------------------
-   Organic "blob" shapes - used instead of rectangular cards throughout.
-   Several variants so adjacent cards don't all read as the same stamp.
+   Rectangular card shapes - class names kept as "blob-*" so every
+   component that already applies them needs no markup change, but the
+   shape itself is now a plain, crisp rectangle with only a light corner
+   softening (not a rounded "pill" and never an organic blob). One
+   consistent radius for card-sized surfaces, a smaller one for icon
+   badges, both dialled back further on small screens.
    ------------------------------------------------------------------- */
-.blob-1 { border-radius: 63% 37% 54% 46% / 43% 51% 49% 57%; }
-.blob-2 { border-radius: 41% 59% 66% 34% / 47% 41% 59% 53%; }
-.blob-3 { border-radius: 55% 45% 42% 58% / 55% 40% 60% 45%; }
-.blob-4 { border-radius: 48% 52% 61% 39% / 60% 45% 55% 40%; }
-.blob-5 { border-radius: 67% 33% 45% 55% / 38% 55% 45% 62%; }
-.blob-6 { border-radius: 36% 64% 55% 45% / 52% 38% 62% 48%; }
+.blob-1, .blob-2, .blob-3, .blob-4, .blob-5, .blob-6 {
+  border-radius: 0.75rem;
+}
 
 @media (max-width: 640px) {
-  /* Softer, less extreme blobbing on small phones so text blocks stay easy to scan */
   .blob-1, .blob-2, .blob-3, .blob-4, .blob-5, .blob-6 {
-    border-radius: 2rem;
+    border-radius: 0.6rem;
   }
 }
 
 .blob-icon {
-  border-radius: 63% 37% 54% 46% / 53% 41% 59% 47%;
+  border-radius: 0.5rem;
+}
+
+/* A fixed-ratio media frame that always shows the WHOLE image (never
+   crops it) - the image is letterboxed on its own soft tint if its
+   aspect ratio doesn't exactly match the frame. Used for every photo
+   card site-wide instead of object-cover. */
+.media-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+.media-frame > img,
+.media-frame > span {
+  max-height: 100%;
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 @keyframes splash-pop {

@@ -37,9 +37,9 @@ const balooPaaji2 = Baloo_Paaji_2({
 });
 
 export const metadata: Metadata = {
-  title: 'Khetora — Built With Haryana\u2019s Farmers',
+  title: 'Khetora — Built With Haryana\u2019s Farmers, Not Just For Them',
   description:
-    'Khetora is a self-funded, farmer-first platform starting with 1,200 trusted farmers across six villages in Karnal and Panipat, Haryana.',
+    'Khetora is a self-funded, farmer-first platform for Haryana, built on a completed survey of farmers across Bhiwani, Hisar, Rohtak and Charkhi Dadri districts.',
   icons: {
     icon: '/images/logo/khetora_logo.png',
     shortcut: '/images/logo/khetora_logo.png',
